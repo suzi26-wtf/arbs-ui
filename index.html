@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>ARBS UI — Unified Glass HUD + React Component Kit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="css/kit.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Vanilla Glass HUD Kit Header -->
+    <div class="hud-scope">
+      <div class="hud-grid" style="display:block;padding-bottom:0">
+        <header class="panel">
+          <div class="row" style="justify-content:space-between;width:100%">
+            <div>
+              <h1>ARBS UI</h1>
+              <p style="color:var(--m)">Vanilla Glass HUD Kit + Bundled React Components (Untitled UI &amp; shadcn/ui)</p>
+            </div>
+            <button type="button" class="btn alt" data-act="bg">Switch Backdrop</button>
+          </div>
+          <input type="search" id="search" placeholder="Search vanilla HUD panels..." aria-label="Search components" />
+        </header>
+      </div>
+
+      <!-- Vanilla Glass HUD Kit Panels -->
+      <main id="hud-panels" class="hud-grid">
+        <section class="panel">
+          <h2>Buttons: primary, secondary, icon</h2>
+          <div class="row">
+            <button type="button" class="btn demo" data-toast="Deployed">Deploy</button>
+            <button type="button" class="btn alt demo" data-toast="Cancelled">Cancel</button>
+            <button type="button" class="btn alt ico demo" aria-label="Favourite" data-toast="Saved">★</button>
+          </div>
+          <label><input type="checkbox" id="off" /> Disable these buttons</label>
+        </section>
+
+        <section class="panel">
+          <h2>Toggle, checkbox, radio</h2>
+          <label class="row"><input type="checkbox" class="switch" role="switch" checked /> Shields</label>
+          <label><input type="checkbox" checked /> Auto save</label>
+          <div class="row">
+            <label><input type="radio" name="m" checked /> Solo</label>
+            <label><input type="radio" name="m" /> Squad</label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Slider, progress and health bars</h2>
+          <input class="w" type="range" id="slider" aria-label="Value" />
+          <output id="pct"></output>
+          <div class="bar" data-value><i></i></div>
+          <div class="bar seg" data-value id="hp"><i></i></div>
+        </section>
+
+        <section class="panel">
+          <h2>Loading screen, bars, spinners</h2>
+          <div class="row">
+            <div class="ring" data-value></div>
+            <div class="spin"></div>
+            <div class="spin dual"></div>
+            <span class="dots"></span>
+          </div>
+          <div class="bar load"><i></i></div>
+          <button type="button" class="btn" data-act="load">Show loading screen</button>
+        </section>
+
+        <section class="panel">
+          <h2>Skeleton placeholders</h2>
+          <div class="skel w"></div>
+          <div class="skel" style="width:70%"></div>
+          <div class="skel" style="width:45%"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Inputs and settings panel</h2>
+          <input type="text" placeholder="Callsign (3+ letters)" minlength="3" aria-label="Callsign" />
+          <select aria-label="Quality">
+            <option>Ultra</option>
+            <option>High</option>
+            <option>Low</option>
+          </select>
+          <label class="w">Glass blur<input class="w" type="range" id="blur" max="40" value="18" /></label>
+        </section>
+
+        <section class="panel">
+          <h2>Dropdown and tooltip</h2>
+          <details>
+            <summary class="btn alt">Choose server</summary>
+            <div class="menu glass">
+              <button type="button" class="btn alt" data-toast="Mumbai selected" onclick="this.closest('details').open=false">Mumbai</button>
+              <button type="button" class="btn alt" data-toast="Singapore selected" onclick="this.closest('details').open=false">Singapore</button>
+              <button type="button" class="btn alt" data-toast="Frankfurt selected" onclick="this.closest('details').open=false">Frankfurt</button>
+            </div>
+          </details>
+          <button type="button" class="btn alt tip" data-tip="Ping: 24 ms">Hover for ping</button>
+        </section>
+
+        <section class="panel">
+          <h2>Modal, confirmation, pause menu</h2>
+          <div class="row">
+            <button type="button" class="btn" data-open="modal">Modal</button>
+            <button type="button" class="btn alt" data-open="confirm">Delete save</button>
+            <button type="button" class="btn alt" data-open="pause">Pause menu</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Notifications and toasts</h2>
+          <div class="row">
+            <button type="button" class="btn" data-toast="Squad invite from Nova">Send notification</button>
+            <span class="badge-hud">3 new</span>
+          </div>
+          <div class="row">
+            <span class="dot">Online</span>
+            <span class="dot" style="--c:#ffc14d">Away</span>
+            <span class="dot" style="--c:#ff4d6d">Busy</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Navigation, tabs, page transitions</h2>
+          <nav class="row">
+            <button type="button" data-tab="Home" class="on">Home</button>
+            <button type="button" data-tab="Loadout">Loadout</button>
+            <button type="button" data-tab="Profile">Profile</button>
+          </nav>
+          <div class="tabs-hud row">
+            <button type="button" data-tab="Stats">Stats</button>
+            <button type="button" data-tab="Badges">Badges</button>
+          </div>
+          <div id="page" class="page">Home view</div>
+        </section>
+
+        <section class="panel">
+          <h2>Profile card</h2>
+          <div class="row">
+            <img src="assets/emblem.svg" width="56" alt="Emblem" />
+            <div><strong>Nova_07</strong><br /><span class="dot">Level 42</span></div>
+          </div>
+          <div class="bar" style="--v:64%"><i></i></div>
+        </section>
+
+        <section class="panel">
+          <h2>Gradient border, animated border, neon</h2>
+          <div class="grad">Gradient border</div>
+          <div class="anim">Animated border</div>
+          <div class="neon">Neon glow</div>
+        </section>
+      </main>
+
+      <dialog id="modal" class="hud-dialog glass" aria-label="Mission briefing">
+        <h2>Mission briefing</h2>
+        <form method="dialog" class="row">
+          <p>Glass modal window.</p>
+          <button class="btn">Close</button>
+        </form>
+      </dialog>
+      <dialog id="confirm" class="hud-dialog glass" aria-label="Delete this save?">
+        <h2>Delete this save?</h2>
+        <form method="dialog" class="row">
+          <button class="btn alt">Keep save</button>
+          <button class="btn" data-toast="Save deleted">Delete save</button>
+        </form>
+      </dialog>
+      <dialog id="pause" class="hud-dialog glass" aria-label="Paused">
+        <h2>Paused</h2>
+        <form method="dialog" class="row">
+          <button class="btn">Resume</button>
+          <button class="btn alt" data-toast="Settings are in the panel">Settings</button>
+          <button class="btn alt">Quit</button>
+        </form>
+      </dialog>
+
+      <div id="toasts" role="status"></div>
+      <div id="loader" hidden>
+        <img src="assets/emblem.svg" width="80" alt="" />
+        <div>Loading</div>
+        <div class="bar load" style="width:220px"><i></i></div>
+      </div>
+    </div>
+
+    <!-- Bundled React Components Mount Point -->
+    <div id="arbs-react-root"></div>
+
+    <script src="js/kit.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

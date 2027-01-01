@@ -1,0 +1,40 @@
+{
+  "name": "arbs-ui",
+  "version": "1.0.0",
+  "description": "ARBS UI — Unified UI Kit merging Glass HUD Kit, Untitled UI React, and shadcn/ui into one cohesive component system.",
+  "type": "module",
+  "main": "./dist/arbs-ui.umd.js",
+  "module": "./dist/arbs-ui.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/arbs-ui.es.js",
+      "require": "./dist/arbs-ui.umd.js"
+    },
+    "./styles.css": "./dist/arbs-ui.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:all": "tsc --noEmit && vite build && vite build --config vite.lib.config.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
